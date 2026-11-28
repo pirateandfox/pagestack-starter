@@ -10,6 +10,9 @@ import { newId } from '@pirateandfox/pagestack/runtime';
 import { fontPairings, themes } from '../data/themes';
 import site from '../data/site.json';
 import { sampleGlobals, sampleHome, sampleLabel } from '../lib/sample-content';
+import { eventSchema } from '../lib/schemas';
+import { occurrences, repeats, repeatText } from '../lib/recurrence';
+import { siteNow } from '../lib/dates';
 import { schemas } from './schema';
 
 export { schemas };
@@ -546,6 +549,15 @@ const repeating = { field: 'repeat', is: ['weekly', 'biweekly', 'monthly-weekday
  * Markdown folders, edited under Journal and Events. Fields match src/lib/schemas.ts: mark one
  * `required` when the schema insists on it, or a file saved without it stops the whole build.
  */
+/** For the editor's Events list: a repeating event's next date (or its last, once it has ended) and how often. */
+function nextDate(data: Record<string, unknown>) {
+  const p = eventSchema.safeParse(data);
+  if (!p.success || !repeats(p.data)) return null;
+  const e = p.data, now = siteNow();
+  const next = occurrences(e, now, new Date(+now + 400 * 86_400_000)).find((o) => !o.cancelled);
+  return { label: repeatText(e), next: (next ?? occurrences(e, e.start, e.until ?? now).at(-1))?.start };
+}
+
 export const collections: Record<string, CollectionDoc> = {
   articles: {
     label: 'Journal',
@@ -568,6 +580,7 @@ export const collections: Record<string, CollectionDoc> = {
     singular: 'event',
     dir: 'src/content/events',
     url: (slug) => `/events/${slug}/`,
+    list: { date: 'start', order: 'upcoming', repeats: nextDate },
     fields: {
       title: { type: 'text', label: 'Title' },
       description: { type: 'textarea', label: 'Summary' },
