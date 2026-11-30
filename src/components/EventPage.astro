@@ -3,10 +3,12 @@
 import { itemField } from '@pirateandfox/pagestack/runtime';
 import Subscribe from './Subscribe.astro';
 import Base from '../layouts/Base.astro';
-import site from '../data/site.json';
+import siteFile from '../data/site.json';
 import { datesOf, fmtDate, flagText, localIso, overAt, seriesText, whenText, type Event } from '../lib/content';
 import { siteNow } from '../lib/dates';
 import { occurrences, repeats, type Occurrence } from '../lib/recurrence';
+import { liveGlobal } from '@pirateandfox/pagestack/live';
+const site = await liveGlobal('site', siteFile); // the saved file in the editor, the imported one in the build
 interface Props { id: string; data: Event['data']; editing?: boolean; url?: string }
 const { id, data, editing = false, url } = Astro.props;
 // Times are local to the venue, written without a zone, so they stay as written everywhere.

@@ -2,7 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { articles } from '../../lib/content';
-import site from '../../data/site.json';
+import siteFile from '../../data/site.json';
+import { liveGlobal } from '@pirateandfox/pagestack/live';
+const site = await liveGlobal('site', siteFile); // the saved file in the editor, the imported one in the build
 const list = await articles();
 const [first, ...rest] = list;
 ---

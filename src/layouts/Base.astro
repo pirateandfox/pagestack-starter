@@ -1,14 +1,17 @@
 ---
 // The site frame: theme, announcement bar, header, footer. Every page renders inside it.
 // The theme is one stylesheet in public/themes; Theme settings (src/data/theme.json) layer on top.
-import site from '../data/site.json';
-import settings from '../data/theme.json';
+import siteFile from '../data/site.json';
+import settingsFile from '../data/theme.json';
 import { fontPairings } from '../data/themes';
 import { siteNow, siteZone } from '../lib/dates';
 import { plainText, safeColor } from '../lib/text';
 import { bestOn, parseColor } from '../lib/contrast';
 import '../styles/base.css';
 import '../styles/blocks.css';
+import { liveGlobal } from '@pirateandfox/pagestack/live';
+const site = await liveGlobal('site', siteFile); // the saved file in the editor, the imported one in the build
+const settings = await liveGlobal('theme', settingsFile);
 interface Props { title: string; description?: string; announcement?: boolean; theme?: string }
 const { title, description, announcement = true, theme } = Astro.props;
 const here = Astro.url.pathname.replace(/\/?$/, '/');
