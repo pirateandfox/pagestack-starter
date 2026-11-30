@@ -209,8 +209,8 @@ nothing.
 
 Cloudflare Pages, connected to this repo: build command `npm run build`, output `dist`. The
 `functions/` folder is picked up automatically. For an editor your client can use online
-(passkey login, saves to GitHub), see the
-[PageStack README](https://github.com/pirateandfox/pagestack#readme).
+(passkey login, saves to GitHub), see
+[Deploy](https://pagestack.dev/docs/deploy/overview/) in the PageStack docs.
 
 ## Where things are
 

@@ -4,6 +4,10 @@ This is an Astro site with a PageStack editor. The public site is static. Pages 
 repo, articles and events are Markdown, and the look is one theme file of CSS variables. The site
 owner edits it in the browser at `/edit`; you work on the same files.
 
+PageStack's full docs are in `node_modules/@pirateandfox/pagestack/docs/` (the same pages as
+https://pagestack.dev/docs/), for the installed version. Read them there for how fields, blocks,
+collections, globals and deploying the editor work, rather than guessing.
+
 There are three jobs, each with its own recipe below:
 
 1. **Brand pass**: make it look like the business.
