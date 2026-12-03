@@ -507,6 +507,8 @@ export const globals: Record<string, GlobalDoc> = {
       eventsTitle: { type: 'text', label: 'Events page title', help: "The /events/ page, e.g. Events, What's on, Gigs." },
       eventsIntro: { type: 'textarea', label: 'Events page intro' },
       turnstileSiteKey: { type: 'text', label: 'Turnstile site key', group: 'advanced', help: 'Optional spam check on forms (Cloudflare Turnstile). Set TURNSTILE_SECRET on the host as well.' },
+      commentsSite: { type: 'text', label: 'Comments site id', group: 'advanced', help: 'Turns on comments under journal articles: this site\'s id in the comment service. Blank: no comments.' },
+      commentsService: { type: 'text', label: 'Comment service address', group: 'advanced', help: 'Where the comment form posts. Leave as it is unless you run your own.' },
     },
   },
   theme: {
@@ -573,6 +575,7 @@ export const collections: Record<string, CollectionDoc> = {
       imageAlt: { type: 'text', label: 'Image description' },
       tags: { type: 'tags', label: 'Tags' },
       draft: { type: 'boolean', label: 'Draft' },
+      comments: { type: 'boolean', label: 'Comments open', default: true, help: 'Off: no new comments on this article. Existing ones still show.' },
     },
   },
   events: {

@@ -25,6 +25,8 @@ export const articleSchema = z.object({
   imageAlt: z.string().optional(),
   tags: z.array(z.string()).default([]),
   draft: z.boolean().default(false),
+  /** False: no new comments (when the site has comments turned on). */
+  comments: z.boolean().default(true),
 });
 
 export const eventSchema = z.object({

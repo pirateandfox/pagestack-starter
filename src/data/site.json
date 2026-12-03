@@ -44,5 +44,7 @@
   "journalIntro": "Projects, notes and news from the studio.",
   "eventsTitle": "Events",
   "eventsIntro": "Talks, open evenings and workshops. Everyone welcome.",
-  "turnstileSiteKey": ""
+  "turnstileSiteKey": "",
+  "commentsSite": "",
+  "commentsService": "https://comments.pagestack.dev"
 }

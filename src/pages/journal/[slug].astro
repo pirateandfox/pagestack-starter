@@ -9,4 +9,4 @@ export async function getStaticPaths() {
 const { a, related } = Astro.props;
 const { Content } = await render(a);
 ---
-<ArticlePage data={a.data} body={a.body} related={related} url={Astro.url.href}><Content /></ArticlePage>
+<ArticlePage data={a.data} body={a.body} related={related} url={Astro.url.href} slug={a.id}><Content /></ArticlePage>

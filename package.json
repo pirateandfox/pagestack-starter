@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@pirateandfox/pagestack": "0.1.0-beta.23",
+    "@pirateandfox/pagestack-comments": "github:pirateandfox/pagestack-comments",
     "astro": "^7.4.7"
   },
   "engines": {

@@ -189,6 +189,16 @@ honeypot field, a too-fast-to-be-human check, a same-site check, and Turnstile i
 Without JavaScript a form still works: it posts and lands on `/thanks/` (a normal page you can
 edit).
 
+## Comments
+
+Journal articles can take comments, using
+[PageStack Comments](https://github.com/pirateandfox/pagestack-comments). Turn them on with
+**Site settings → Site details → Comments site id** (the site's id in the comment service). Blank,
+the default, means no comments. Approved comments are files in `src/content/comments/`, one per
+article; the comment service commits them, so the site's deploy must run on pushes to the branch
+the service writes to. An article's **Comments open** switch stops new comments on it; existing ones
+still show.
+
 ## Nightly rebuild
 
 The site is static, so "upcoming events" and "published articles" are worked out when it is built.
