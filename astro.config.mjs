@@ -29,6 +29,7 @@ function allBlocksPage() {
 }
 
 export default defineConfig({
+  session: false, // PageStack keeps no Astro sessions; without this the Cloudflare adapter adds a SESSION KV binding that preview builds can't provision
   site: "https://example.com",
   output: "static",
   devToolbar: { enabled: false },
