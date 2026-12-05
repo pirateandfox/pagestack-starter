@@ -7,6 +7,11 @@ Pages are made of blocks you add, move and type into, and everything you edit is
 in this repo. It ships as **Meridian**, an invented architecture studio, so every block arrives
 with real-looking content instead of lorem ipsum.
 
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/pirateandfox/pagestack-starter)
+
+One click puts a copy in your own GitHub and Cloudflare accounts, on their free plans. Then open
+`/edit` on the address Cloudflare gives you and press **Connect GitHub**. See **Deploy**.
+
 ## Why we built it
 
 At [Pirate & Fox](https://pirateandfox.com) we build sites for small businesses: restaurants,
@@ -125,9 +130,9 @@ for you to check.
 
 ### 5. Connect the forms and go live
 
-Deploy to Cloudflare Pages (see **Deploy**), then:
+Deploy it (see **Deploy**), then, in the editor:
 
-- add the form settings (see **Forms**) so messages reach your inbox or CRM;
+- choose how form messages reach you, in **Settings** (see **Forms**);
 - optionally set up the nightly rebuild, so past events drop off on their own.
 
 ## What's in it
@@ -156,38 +161,21 @@ Deploy to Cloudflare Pages (see **Deploy**), then:
 ## Forms
 
 The **Form** block (fields you add in the editor: text, email, phone, message, dropdown,
-choose-one, tick box, date, number) and the **Newsletter sign-up** block post to one small send
-function, `functions/api/form.ts`, which runs on Cloudflare Pages. It stores nothing.
+choose-one, tick box, date, number) and the **Newsletter sign-up** block post to PageStack's form
+endpoint, `/api/pagestack/form`. Every submission is saved in the editor's **Inbox** first, so
+nothing is lost if email isn't set up or fails.
 
-**While developing and in the editor, nothing is sent.** Submissions are printed in the terminal,
-so test entries never reach a real inbox or CRM.
+To be emailed too, open **Settings → Email for form submissions** in the editor and choose
+**Resend** (paste a key) or **Cloudflare email**. Each has its steps on that screen. For spam
+protection, create a [Turnstile](https://developers.cloudflare.com/turnstile/) widget, put its site
+key in **Site settings → Site details → Turnstile site key**, and paste its secret in **Settings →
+Spam protection**.
 
-On the live site, until it is set up, a form says it isn't connected yet. To set it up (about ten
-minutes), add these in **Cloudflare → your Pages project → Settings → Variables and Secrets**:
+**While developing, nothing is emailed.** Submissions go to the local Inbox at `/edit/inbox`.
 
-| Variable | What it is |
-|---|---|
-| `RESEND_API_KEY` | From [resend.com](https://resend.com) (free for 3,000 emails a month). Add your domain there and the DNS records it shows, then create an API key. |
-| `FORM_TO` | Who receives form emails. Several, separated by commas. |
-| `FORM_FROM` | The sender, on the domain you verified: `Website <forms@yourdomain.com>` |
-| `FORM_WEBHOOK_URL` | Optional. Also (or instead of email) send every form as JSON to a CRM, Zapier or Make. |
-| `NEWSLETTER_WEBHOOK_URL` | Optional. Where sign-ups go (Mailchimp, Kit, Buttondown, usually through Zapier or Make). Without it they are emailed. |
-| `TURNSTILE_SECRET` | Optional spam check. Create a [Turnstile](https://developers.cloudflare.com/turnstile/) widget, put its site key in **Site settings → Site details → Turnstile site key** and its secret here. |
-
-Redeploy after adding them. Replies to a form email go to the address the person typed.
-
-The webhook body is flat, so a CRM can map it field by field:
-
-```json
-{ "form_name": "Contact form", "page_url": "https://…/", "submitted_at": "2026-11-14T21:09:26Z",
-  "your_name": "Ana", "email": "ana@example.com", "tell_us_about_it": "…",
-  "labels": { "your_name": "Your name", "email": "Email", "tell_us_about_it": "Tell us about it" } }
-```
-
-Field names come from the labels (`Wedding date` → `wedding_date`). Spam protection: a hidden
-honeypot field, a too-fast-to-be-human check, a same-site check, and Turnstile if you set it up.
-Without JavaScript a form still works: it posts and lands on `/thanks/` (a normal page you can
-edit).
+Optional, as variables on the Worker (Cloudflare → the Worker → Settings → Variables and Secrets):
+`FORM_WEBHOOK_URL` sends every form as JSON to a CRM, Zapier or Make, and `NEWSLETTER_WEBHOOK_URL`
+sends sign-ups to your mailing list.
 
 ## Comments
 
@@ -207,8 +195,8 @@ appears on its day. "Now" is the time in **Site settings → Site details → Ti
 build runs. Event times are the venue's clock time, shown as written. With a time zone set, calendar
 files give the real moment, and dates that end between rebuilds hide themselves.
 
-1. Cloudflare → your Pages project → **Settings → Builds → Deploy hooks → Add** (the branch your
-   live site builds from). Copy the URL.
+1. Cloudflare → Workers & Pages → your site → **Settings → Builds → Deploy Hooks**: a name, branch
+   `main`, **Create**. Copy the URL.
 2. GitHub → this repo → **Settings → Secrets and variables → Actions → New repository secret**:
    `CF_DEPLOY_HOOK`, with that URL.
 
@@ -217,10 +205,35 @@ nothing.
 
 ## Deploy
 
-Cloudflare Pages, connected to this repo: build command `npm run build`, output `dist`. The
-`functions/` folder is picked up automatically. For an editor your client can use online
-(passkey login, saves to GitHub), see
+**The easy way:** the **Deploy to Cloudflare** button at the top.
+
+1. Sign in to Cloudflare (or make a free account and verify its email address: nothing deploys
+   until it's verified).
+2. Cloudflare asks for a name and connects your GitHub account. It copies this starter into a new
+   repository of yours (private unless you choose public), creates the site's database, and builds
+   it. Nothing to fill in.
+3. Open `https://<name>.<your-account>.workers.dev/edit` and press **Connect GitHub**. That makes a
+   small GitHub App in your account that can only change this one repository, and signs you in.
+   Anyone you give write access to the repository can sign in the same way; invite everyone else
+   from **Users**.
+
+Saves go to the `staging` branch; **Publish changes** in the editor puts them on `main`, which the
+live site is built from. Cloudflare also builds `staging` at its own preview address, a link you
+can send to someone to approve changes before they go live (previews have no editor).
+
+To use your own domain: Cloudflare → the Worker → **Settings → Domains & Routes → Add → Custom
+domain**, then in the editor **Settings → Editing address**.
+
+Turn on two-factor sign-in for both your GitHub and Cloudflare accounts: whoever controls them
+controls the site.
+
+**By hand:** `npx wrangler d1 create <name>`, put the name in `wrangler.jsonc`, then
+`npm run build && npx wrangler deploy`. Full details:
 [Deploy](https://pagestack.dev/docs/deploy/overview/) in the PageStack docs.
+
+**Updates:** when a new PageStack is out, the editor's bell says so. **Settings → Updates →
+Update** runs `.github/workflows/pagestack-update.yml`, which installs it, builds and tests the
+site, and commits only if that passes.
 
 ## Where things are
 
@@ -234,9 +247,8 @@ src/content/pages/       pages, one JSON file each (index.json is the home page)
 src/content/articles/    journal articles (Markdown)
 src/content/events/      events (Markdown)
 src/data/                site details and theme settings
-src/lib/form-server.ts   the send function's logic
 src/content/pages/reference.json   hidden draft: every section, for reference
-src/editor/              /blocks, editor previews, the dev-only form route
+src/editor/              /blocks (/edit/blocks on the site), editor previews
 src/lib/recurrence.ts    the dates of a repeating event (npm test checks it)
 src/lib/ics.ts           calendar files
 scripts/check-contrast.ts  npm run check:contrast

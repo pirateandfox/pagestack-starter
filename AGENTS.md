@@ -16,8 +16,8 @@ There are three jobs, each with its own recipe below:
 
 ## Never
 
-- **Never send a real form submission.** Forms only send on the live site (`functions/api/form.ts`).
-  In dev and the editor they print to the terminal and are marked NOT SENT. Don't set
+- **Never send a real form submission.** Forms are handled by PageStack (`/api/pagestack/form`). In
+  dev they are saved to the local Inbox (`/edit/inbox`) and never emailed. Don't set
   `RESEND_API_KEY` or webhook variables locally to "test" them.
 - **Never put a colour, font or pixel size in a block's options or in page JSON.** Blocks offer
   named choices (background `default / muted / accent / inverse`, spacing
