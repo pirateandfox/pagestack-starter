@@ -9,8 +9,10 @@ with real-looking content instead of lorem ipsum.
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/pirateandfox/pagestack-starter)
 
-One click puts a copy in your own GitHub and Cloudflare accounts, on their free plans. Then open
-`/edit` on the address Cloudflare gives you and press **Connect GitHub**. See **Deploy**.
+One click puts a copy in your own GitHub and Cloudflare accounts, on their free plans. Read
+**Deploy** below first: Cloudflare's setup page has two easy-to-miss steps (connecting GitHub, and
+ticking **private**). Then open `/edit` on the address Cloudflare gives you and press **Connect
+GitHub**.
 
 ## Why we built it
 
@@ -209,9 +211,16 @@ nothing.
 
 1. Sign in to Cloudflare (or make a free account and verify its email address: nothing deploys
    until it's verified).
-2. Cloudflare asks for a name and connects your GitHub account. It copies this starter into a new
-   repository of yours (private unless you choose public), creates the site's database, and builds
-   it. Nothing to fill in.
+2. On Cloudflare's setup page:
+   - **Git account:** if GitHub isn't connected yet, click **New GitHub connection** and install
+     Cloudflare's app with **All repositories** (yours doesn't exist yet). You then land on a screen
+     asking you to choose a repository: don't. Click **Back** to the setup page and choose your
+     GitHub account under **Git account**.
+   - Tick **Create private Git repository** (it starts unticked).
+   - **Project name:** replace `my-website` with your site's name. Give the D1 database the same
+     name.
+   - Leave the build settings, keep **Enable Preview builds** on, and click **Deploy**. The first
+     build takes two or three minutes.
 3. Open `https://<name>.<your-account>.workers.dev/edit` and press **Connect GitHub**. That makes a
    small GitHub App in your account that can only change this one repository, and signs you in.
    Anyone you give write access to the repository can sign in the same way; invite everyone else
