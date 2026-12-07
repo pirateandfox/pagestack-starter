@@ -23,11 +23,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Skip until the editor has made the staging branch
+        id: has
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/branches/staging" >/dev/null 2>&1; then
+            echo "yes=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "No staging branch yet; nothing to sync."
+          fi
       - uses: actions/checkout@v4
+        if: steps.has.outputs.yes == '1'
         with:
           ref: staging
           fetch-depth: 0
       - name: Merge main into staging
+        if: steps.has.outputs.yes == '1'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
